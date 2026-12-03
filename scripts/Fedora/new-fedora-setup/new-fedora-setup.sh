@@ -54,24 +54,36 @@ clang-tools-extra
 # ---- Packages & Programs ----
 echo "Installing applications..."
 
+## Media
+echo "Installing media packages..."
 sudo dnf group install multimedia -y
+sudo dnf intall vlc vlc-plugins-all
+
 sudo dnf install -y \
 keepassxc \
 gthumb \
-zsh
+zsh \
+perl-Image-ExifTool \
+mat2
 #gnome-tweaks
 
-## Brave Browser
+## Browsers
+echo "Installing browsers..."
+### Brave Origin
 sudo dnf install dnf-plugins-core -y
 sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo -y
 sudo dnf install brave-origin -y
 
+### Mullvad Browser
+sudo dnf install mullvad-browser -y
+
+### LibreWolf
+sudo dnf config-manager addrepo --from-repofile=https://repo.librewolf.net/librewolf.repo
+sudo dnf install librewolf
+
 ## Mullvad VPN
 sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo -y
 sudo dnf install mullvad-vpn -y
-
-## Mullvad Browser
-sudo dnf install mullvad-browser -y
 
 ## VirtualBox
 sudo dnf install kernel-devel kernel-headers dkms elfutils-libelf-devel qt5-qtx11extras -y
@@ -88,8 +100,9 @@ flatpak install flathub dev.ters.LocalTranslate -y
 flatpak install flathub com.discordapp.Discord -y
 flatpak install flathub com.ticktick.TickTick -y
 flatpak install flathub com.github.zocker_160.SyncThingy -y
-flatpak install flathub org.standardnotes.standardnotes -y
-flatpak install flathub io.gitlab.librewolf-community -y
+#flatpak install flathub org.standardnotes.standardnotes -y
+
+#flatpak install flathub io.gitlab.librewolf-community -y
 flatpak install flathub org.onlyoffice.desktopeditors -y
 flatpak install flathub org.chromium.Chromium -y
 flatpak update -y
