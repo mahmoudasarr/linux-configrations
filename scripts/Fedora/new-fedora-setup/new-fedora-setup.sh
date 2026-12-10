@@ -54,19 +54,24 @@ clang-tools-extra
 # ---- Packages & Programs ----
 echo "Installing applications..."
 
+packages=(
+ keepassxc
+  gthumb
+  flameshot
+  # zsh
+  # perl-Image-ExifTool
+  mat2
+  fzf
+  eza
+  gnome-tweaks
+	)
+	sudo dnf install -y "{packages[@]}"
 ## Media
 echo "Installing media packages..."
 sudo dnf group install multimedia -y
-sudo dnf intall vlc vlc-plugins-all
+sudo dnf install vlc vlc-plugins-all
 
-sudo dnf install -y \
-keepassxc \
-gthumb \
-flameshot \
-#zsh \
-#perl-Image-ExifTool \
-mat2 \
-gnome-tweaks
+curl -sS https://starship.rs/install.sh | sh
 
 ## Browsers
 echo "Installing browsers..."
@@ -76,7 +81,8 @@ sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-releas
 sudo dnf install brave-origin -y
 
 ### Mullvad Browser
-sudo dnf install mullvad-browser -y
+sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
+sudo dnf install -y mullvad-browser
 
 ### LibreWolf
 #sudo dnf config-manager addrepo --from-repofile=https://repo.librewolf.net/librewolf.repo
