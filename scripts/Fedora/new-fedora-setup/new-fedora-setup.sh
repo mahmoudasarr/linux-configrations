@@ -1,133 +1,155 @@
 #!/bin/bash
-set -e # If an command fails, the script stops.
+set -e # If a command fails, the script stops.
 
-# ---- Remove Default Apps ----
+# ================================
+# 1. Remove Default Apps
+# ================================
 echo "Removing packages..."
 sudo dnf remove 'libreoffice*' -y || echo "libreoffice not found, skipping."
 # sudo dnf remove firefox -y
 
-# ---- Update System  ----
+# ================================
+# 2. Update System
+# ================================
 echo "Updating system..."
 sudo dnf upgrade --refresh -y
 
-# ---- Nvidia Drivers ----
+# ================================
+# 3. Repositories (RPM Fusion)
+# ================================
+echo "Enabling RPM Fusion..."
+sudo dnf install -y \
+    "https://download0.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm" \
+    "https://download0.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm"
 
+# ================================
+# 4. Drivers (NVIDIA)
+# ================================
 if lspci | grep -qi nvidia; then
     echo "Installing NVIDIA drivers..."
-    sudo dnf install \
-    https://download0.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm \
-    https://download0.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm -y
-    sudo dnf install gcc automake -y
-    sudo dnf install akmod-nvidia -y
-    sudo dnf install xorg-x11-drv-nvidia-cuda -y
+    sudo dnf install -y gcc automake
+    sudo dnf install -y akmod-nvidia
+    sudo dnf install -y xorg-x11-drv-nvidia-cuda
     sudo akmods
     sudo dracut -f
-    
 else
     echo "No NVIDIA GPU detected, skipping."
 fi
 
-
-# ---- Development Tools ----
+# ================================
+# 5. Development Tools
+# ================================
 echo "Installing development tools..."
 
 ## Visual Studio Code
 echo "Installing Visual Studio Code..."
-
 sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
 echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo > /dev/null
 sudo dnf install -y code
 
 ## Development Packages
 echo "Installing development packages..."
-
 sudo dnf group install -y "development-tools"
 sudo dnf install -y \
-gcc-c++ \
-cmake \
-ninja-build \
-gdb \
-git \
-gh \
-clang-tools-extra
+    gcc-c++ \
+    cmake \
+    ninja-build \
+    gdb \
+    git \
+    gh \
+    clang-tools-extra
 
-# ---- Packages & Programs ----
-echo "Installing applications..."
+## VirtualBox
+echo "Installing VirtualBox..."
+sudo dnf install -y kernel-devel kernel-headers dkms elfutils-libelf-devel qt5-qtx11extras
+sudo dnf install -y VirtualBox
+sudo usermod -aG vboxusers "$USER"
 
+# ================================
+# 6. System Tools
+# ================================
+echo "Installing tools..."
 packages=(
- keepassxc
-  gthumb
-  flameshot
-  # zsh
-  # perl-Image-ExifTool
-  mat2
-  fzf
-  eza
-  gnome-tweaks
-	)
-	sudo dnf install -y "{packages[@]}"
-## Media
-echo "Installing media packages..."
-sudo dnf group install multimedia -y
-sudo dnf install vlc vlc-plugins-all
-
+    keepassxc
+    gthumb
+    flameshot
+    # zsh
+    # perl-Image-ExifTool
+    mat2
+    fzf
+    eza
+    gnome-tweaks
+)
+sudo dnf install -y "${packages[@]}"
 curl -sS https://starship.rs/install.sh | sh
 
-## Browsers
-echo "Installing browsers..."
-### Brave Origin
-sudo dnf install dnf-plugins-core -y
-sudo dnf config-manager addrepo --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo -y
-sudo dnf install brave-origin -y
+# ================================
+# 7. Media
+# ================================
+echo "Installing media packages..."
+sudo dnf group install -y multimedia
+sudo dnf install -y vlc vlc-plugins-all
 
-### Mullvad Browser
-sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
+# ================================
+# 8. Browsers
+# ================================
+echo "Installing browsers..."
+sudo dnf install -y dnf-plugins-core
+
+### Brave Origin
+sudo dnf config-manager addrepo --overwrite --from-repofile=https://brave-browser-rpm-release.s3.brave.com/brave-browser.repo
+sudo dnf install -y brave-origin
+
+### Mullvad Browser (this repo is also used by Mullvad VPN)
+sudo dnf config-manager addrepo --overwrite --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo
 sudo dnf install -y mullvad-browser
 
 ### LibreWolf
-#sudo dnf config-manager addrepo --from-repofile=https://repo.librewolf.net/librewolf.repo
-#sudo dnf install librewolf
+# sudo dnf config-manager addrepo --overwrite --from-repofile=https://repo.librewolf.net/librewolf.repo
+# sudo dnf install -y librewolf
 
-## Mullvad VPN
-#sudo dnf config-manager addrepo --from-repofile=https://repository.mullvad.net/rpm/stable/mullvad.repo -y
-#sudo dnf install mullvad-vpn -y
+# ================================
+# 9. VPN
+# ================================
+# sudo dnf install -y mullvad-vpn
 
-## VirtualBox
-sudo dnf install kernel-devel kernel-headers dkms elfutils-libelf-devel qt5-qtx11extras -y
-sudo dnf install VirtualBox -y
-sudo usermod -aG vboxusers $USER
-
-## Flatpak Apps
+# ================================
+# 10. Flatpak Apps
+# ================================
 echo "Installing Flatpak applications..."
-# flatpak install flathub com.mattjakeman.ExtensionManager -y
-flatpak install flathub md.obsidian.Obsidian -y
-flatpak install flathub org.signal.Signal -y
-#flatpak install flathub app.drey.Dialect -y
-#flatpak install flathub dev.ters.LocalTranslate -y
-#flatpak install flathub com.discordapp.Discord -y
-flatpak install flathub com.ticktick.TickTick -y
-flatpak install flathub com.github.zocker_160.SyncThingy -y
-#flatpak install flathub org.standardnotes.standardnotes -y
-
-#flatpak install flathub io.gitlab.librewolf-community -y
-flatpak install flathub org.onlyoffice.desktopeditors -y
-#flatpak install flathub org.chromium.Chromium -y
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+# flatpak install -y flathub com.mattjakeman.ExtensionManager
+flatpak install -y flathub md.obsidian.Obsidian
+flatpak install -y flathub org.signal.Signal
+# flatpak install -y flathub app.drey.Dialect
+# flatpak install -y flathub dev.ters.LocalTranslate
+# flatpak install -y flathub com.discordapp.Discord
+flatpak install -y flathub com.ticktick.TickTick
+flatpak install -y flathub com.github.zocker_160.SyncThingy
+# flatpak install -y flathub org.standardnotes.standardnotes
+# flatpak install -y flathub io.gitlab.librewolf-community
+flatpak install -y flathub org.onlyoffice.desktopeditors
+# flatpak install -y flathub org.chromium.Chromium
 flatpak update -y
 
-# ---- Fonts ----
-echo "Intalling fonts..."
-sudo dnf install jetbrains-mono-fonts -y
-#sudo dnf install -y google-noto-fonts-all
-
+# ================================
+# 11. Fonts
+# ================================
+echo "Installing fonts..."
+sudo dnf install -y jetbrains-mono-fonts
+# sudo dnf install -y google-noto-fonts-all
 sudo fc-cache -f -v
 
-# ---- Preferences ----
-#echo "set zsh as defult shell..."
-#sudo chsh -s "$(which zsh)" "$USER"
+# ================================
+# 12. Preferences
+# ================================
+# echo "Setting zsh as default shell..."
+# sudo chsh -s "$(which zsh)" "$USER"
 
-# ---- Cleanup ----
+# ================================
+# 13. Cleanup
+# ================================
 echo "Cleaning up..."
-
 sudo dnf autoremove -y
 
-echo "Setup complete!"
+echo "Setup complete! Please reboot."

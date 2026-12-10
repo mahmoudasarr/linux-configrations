@@ -1,46 +1,32 @@
 # New-Fedora-Setup
 
-An automated post-installation bash script designed to streamline and accelerate the setup process for fresh Fedora Linux installations. It automatically configures hardware drivers, installs development environments, sets up essential privacy-focused applications, and performs system cleanup in a single run.
+My personal post-installation script for Fedora. Instead of repeating the same steps after every fresh install, I run one script and get my system the way I like it.
 
-## Key Features & Use Cases
+## The Idea
 
-* **Post-Install Automation:** Eliminates repetitive manual setup tasks following a clean Fedora installation.
-* **Developer-Ready:** Configures a full development environment out of the box (VS Code, Git, C/C++ toolchains).
-* **Nvidia GPU Support:** Automatically enables RPM Fusion and configures official Nvidia drivers and CUDA libraries.
-* **Privacy & Security Focused:** Pre-installs privacy-centric software including Mullvad VPN, Mullvad Browser, and KeePassXC.
+* **One run:** takes a fresh Fedora install to a ready-to-work environment.
+* **My workflow:** the choices in it reflect how I work, with a focus on development and privacy.
+* **Easy to change:** the script is split into commented sections. Add what you need and comment out (`#`) what you don't.
 
-## ⚠️ Important Considerations Before Running
+The script itself is the full, up-to-date list of what gets installed, removed and configured.
 
-This script is tailored to a specific workstation workflow. **Please review the script contents before executing:**
+## ⚠️ Before You Run It
 
-* **Software Removals:** Removes default installations of **LibreOffice** and **Firefox**.
-* **Hardware Requirements:** Includes Nvidia GPU driver installation (comment out if using Intel/AMD graphics).
-* **Interrupted Updates:** If the system update process halts, reboot your system and re-run the script.
-* **Customization:** Feel free to open `new-fedora-setup.sh` and comment out (`#`) any software or steps you do not require.
+* **Read the script first.** It uses `sudo`, removes some default apps, adds third-party repositories and runs installers downloaded from the internet.
+* Your hardware and needs may differ from mine, so adjust it to fit.
+* It stops at the first failed command. Fix the cause, then run it again.
 
-## Software Stack Included
+## Usage
 
-* **🎮 GPU Drivers:** Nvidia Drivers via RPM Fusion (`akmod-nvidia`), CUDA support
-* **💻 Development Tools:** VS Code, Git, GCC/G++, `development-tools` package group
-* **🔒 Privacy & Security:** KeePassXC, Mullvad VPN, Mullvad Browser
-* **🌐 Web Browsers:** Brave (Official Repo), LibreWolf, Chromium
-* **📦 Virtualization:** VirtualBox
-* **🧩 Productivity (Flatpak):** Obsidian, Signal, Discord, TickTick, Syncthingy, Standard Notes, ONLYOFFICE, Dialect, LocalTranslate
-* **🔤 Typography:** JetBrains Mono, Google Noto Fonts (complete set)
-* **🎬 Multimedia:** RPM Fusion Multimedia Codecs, gThumb
-* **🛠️ System Utilities:** Extension Manager, GNOME Tweaks
-
-## Installation & Execution
-
-Open your terminal and run the following commands:
+From the folder that contains the script:
 
 ```bash
-cd ~/Downloads
 chmod +x new-fedora-setup.sh
 ./new-fedora-setup.sh
-
 ```
+
+Reboot when it finishes.
 
 ## License
 
-This project is open-source. Feel free to use, modify, or fork it to suit your personal setup requirements.
+This project is open-source. Feel free to use, modify, or fork it to suit your personal setup.
