@@ -28,6 +28,7 @@ unset rc
 alias grep='grep --color=auto'
 alias update='sudo dnf upgrade --refresh && flatpak update'
 alias logout-gnome='gnome-session-quit --logout'
+alias vim='nvim'
 
 # eza (falls back to ls if eza is not installed)
 if command -v eza > /dev/null; then
