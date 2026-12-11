@@ -78,6 +78,7 @@ packages=(
     mat2
     fzf
     eza
+    tldr
     gnome-tweaks
 )
 sudo dnf install -y "${packages[@]}"
