@@ -78,15 +78,13 @@ packages=(
     mat2
     fzf
     eza
-<<<<<<< HEAD
     du
     zoxide
     bat
     fastfetch
     duf
-=======
+    nvim
     tldr
->>>>>>> 5d8255011753781ed51a715d0bf1f2be778f2e2d
     gnome-tweaks
 )
 sudo dnf install -y "${packages[@]}"
