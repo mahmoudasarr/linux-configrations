@@ -78,6 +78,11 @@ packages=(
     mat2
     fzf
     eza
+    du
+    zoxide
+    bat
+    fastfetch
+    duf
     tldr
     gnome-tweaks
 )

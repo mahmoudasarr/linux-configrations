@@ -1,30 +1,17 @@
-# Linux Configurations
+# dotfiles
 
-A collection of Linux configurations, scripts, customizations, and useful tools that make system setup and daily usage easier.
-
-## Contents
-
-This repository contains:
-
-- Configuration files
-- Automation scripts
-- System customizations
-- Utility scripts
-- Useful tools
-- Other improvements for a better Linux experience
-
-## Features
-
-- Automate common tasks
-- Simplify system setup
-- Customize the Linux environment
-- Improve daily workflow
-- Keep useful configurations and scripts in one place
+My personal setup: configs, scripts, wallpapers, and anything else I customize.
 
 ## Usage
 
-Clone the repository:
-
 ```bash
-git clone https://github.com/mahmoudasarr/linux-configrations.git
-cd linux-configrations
+git clone https://github.com/mahmoudasarr/dotfiles.git
+```
+
+Then copy or link the files you need to where they belong.
+Back up your current config first.
+
+## Notes
+
+- Nothing private is stored here (passwords, keys, tokens).
+- Wallpapers and other media belong to their original authors.
