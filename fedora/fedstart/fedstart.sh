@@ -50,15 +50,16 @@ sudo dnf install -y code
 ## Development Packages
 echo "Installing development packages..."
 sudo dnf group install -y "development-tools"
-sudo dnf install -y \
-    gcc-c++ \
-    cmake \
-    ninja-build \
-    gdb \
-    git \
-    gh \
-    clang-tools-extra
 
+packages=(
+  gcc-c++
+  cmake
+  gdb
+  git
+  gh
+  clang-tools-extra
+)
+sudo dnf install -y "${packages[@]}"
 ## VirtualBox
 echo "Installing VirtualBox..."
 sudo dnf install -y kernel-devel kernel-headers dkms elfutils-libelf-devel qt5-qtx11extras
@@ -122,21 +123,24 @@ sudo dnf install -y mullvad-browser
 # ================================
 # 10. Flatpak Apps
 # ================================
+flatpak_install() {
 echo "Installing Flatpak applications..."
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-# flatpak install -y flathub com.mattjakeman.ExtensionManager
+flatpak install -y flathub org.onlyoffice.desktopeditors
 flatpak install -y flathub md.obsidian.Obsidian
-flatpak install -y flathub org.signal.Signal
+flatpak install -y flathub com.ticktick.TickTick
+flatpak install -y flathub com.github.zocker_160.SyncThingy
+#flatpak install -y flathub org.signal.Signal
+# flatpak install -y flathub com.mattjakeman.ExtensionManager
 # flatpak install -y flathub app.drey.Dialect
 # flatpak install -y flathub dev.ters.LocalTranslate
 # flatpak install -y flathub com.discordapp.Discord
-flatpak install -y flathub com.ticktick.TickTick
-flatpak install -y flathub com.github.zocker_160.SyncThingy
 # flatpak install -y flathub org.standardnotes.standardnotes
 # flatpak install -y flathub io.gitlab.librewolf-community
-flatpak install -y flathub org.onlyoffice.desktopeditors
 # flatpak install -y flathub org.chromium.Chromium
 flatpak update -y
+}
+flatpak_install
 
 # ================================
 # 11. Fonts
