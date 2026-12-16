@@ -80,6 +80,7 @@ packages=(
     fzf
     eza
     du
+    dialect
     zoxide
     bat
     fastfetch
@@ -146,8 +147,15 @@ flatpak_install
 # 11. Fonts
 # ================================
 echo "Installing fonts..."
-sudo dnf install -y jetbrains-mono-fonts
+#sudo dnf install -y jetbrains-mono-fonts
 # sudo dnf install -y google-noto-fonts-all
+
+echo "Installing Fira font..."
+mkdir -p /home/mo/.local/share/fonts/fira-fonts
+curl -L -O https://github.com/ryanoasis/nerd-fonts/releases/download/v3.5.1/FiraMono.zip
+unzip FiraMono.zip -d /home/mo/.local/share/fonts/fira-fonts
+rm FiraMono.zip
+
 sudo fc-cache -f -v
 
 # ================================
